@@ -6,7 +6,7 @@ import { mediaUrl } from '@/config/api';
 import { Colors, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { Doctor } from '@/types/domain';
-import { formatFee, formatLanguages, normalizeSpecializationName } from '@/utils/domain';
+import { formatFee, formatLanguages, formatSpecialties } from '@/utils/domain';
 
 type DoctorCardProps = {
   doctor: Doctor;
@@ -19,7 +19,7 @@ export const DoctorCard = memo(function DoctorCard({ doctor, onPress }: DoctorCa
     ? mediaUrl(doctor.profile_picture)
     : null;
   const imageUri = rawImageUri && /^https?:\/\//i.test(rawImageUri) ? rawImageUri : null;
-  const specialty = doctor.specialty || normalizeSpecializationName(doctor.specialization) || 'Specialty not listed';
+  const specialties = formatSpecialties(doctor.specialties);
   const hospitals = (doctor.hospitals ?? [])
     .map((hospital) => hospital.name)
     .filter(Boolean);
@@ -47,7 +47,7 @@ export const DoctorCard = memo(function DoctorCard({ doctor, onPress }: DoctorCa
         <Text style={[styles.name, { color: theme.text }]}>
           {doctor.professional_name || 'Doctor name unavailable'}
         </Text>
-        <Text style={[styles.specialty, { color: theme.textSecondary }]}>{specialty}</Text>
+        <Text style={[styles.specialty, { color: theme.textSecondary }]}>{specialties}</Text>
         <Text style={[styles.detail, { color: theme.text }]}>
           {typeof doctor.experience_years === 'number'
             ? `${doctor.experience_years} years experience`

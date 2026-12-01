@@ -9,8 +9,7 @@ export type FilterOptionsResponse = DoctorFilterOptions;
 
 export type DoctorFilters = {
   search?: string;
-  specialty?: string;
-  specialization?: string[];
+  specialties?: string[];
   experience_years?: number;
   consultation_fee?: number;
   hospital?: string[];
@@ -59,11 +58,7 @@ export const domainApi = {
   doctors: (filters: DoctorFilters = {}, signal?: AbortSignal) => {
     const params = new URLSearchParams();
     if (filters.search) params.set('search', filters.search);
-    if (filters.specialization?.length) {
-      params.set('specialization', filters.specialization.join(','));
-    } else if (filters.specialty) {
-      params.set('specialization', filters.specialty);
-    }
+    filters.specialties?.forEach((specialtyId) => params.append('specialty', specialtyId));
     if (filters.hospital?.length) params.set('hospital', filters.hospital.join(','));
     if (filters.location) params.set('location', filters.location);
     if (filters.ordering) params.set('ordering', filters.ordering);

@@ -1,4 +1,5 @@
 import { ApiError } from '@/types/auth';
+import type { DoctorSpecialtyValue } from '@/types/domain';
 
 export function roleName(role: string): string {
   return role.toLowerCase();
@@ -78,10 +79,17 @@ export function formatLanguages(value: unknown): string {
   return typeof value === 'string' && value ? value : 'Not listed';
 }
 
+export function formatSpecialties(value: DoctorSpecialtyValue[] | null | undefined): string {
+  if (!value?.length) return 'Specialty not listed';
+  return value
+    .map((specialty) => typeof specialty === 'string' ? specialty : specialty.name)
+    .filter(Boolean)
+    .join(', ') || 'Specialty not listed';
+}
+
 export function buildDoctorFilterQuery(filters: {
   search?: string;
-  specialty?: string;
-  specializations?: string[];
+  specialtyIds?: string[];
   experienceYears?: number;
   consultationFee?: number;
   hospitalId?: string;
@@ -102,24 +110,13 @@ export function buildDoctorFilterQuery(filters: {
   Object.entries(values).forEach(([key, value]) => {
     if (value !== undefined && value !== '' && value !== null) params.set(key, String(value));
   });
-  const specializations = filters.specializations?.length
-    ? filters.specializations
-    : filters.specialty ? [filters.specialty] : [];
+  const specialtyIds = filters.specialtyIds ?? [];
   const hospitalIds = filters.hospitalIds?.length
     ? filters.hospitalIds
     : filters.hospitalId ? [filters.hospitalId] : [];
-  if (specializations.length) params.set('specialization', specializations.join(','));
+  specialtyIds.forEach((specialtyId) => params.append('specialty', specialtyId));
   if (hospitalIds.length) params.set('hospital', hospitalIds.join(','));
   return params.toString();
-}
-
-export function normalizeSpecializationName(value: unknown): string {
-  if (typeof value === 'string') return value;
-  if (value && typeof value === 'object' && 'name' in value) {
-    const name = (value as { name?: unknown }).name;
-    if (typeof name === 'string') return name;
-  }
-  return '';
 }
 
 export function removeStaleSpecialty<T extends string>(

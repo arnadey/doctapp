@@ -5,7 +5,7 @@ import { Image } from 'expo-image';
 import { domainApi } from '@/api/domain';
 import { mediaUrl } from '@/config/api';
 import type { Doctor } from '@/types/domain';
-import { errorMessage, formatDate, formatFee, formatLanguages, normalizeSpecializationName } from '@/utils/domain';
+import { errorMessage, formatDate, formatFee, formatLanguages, formatSpecialties } from '@/utils/domain';
 
 export default function DoctorDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -25,7 +25,7 @@ export default function DoctorDetailScreen() {
     return () => clearTimeout(timer);
   }, [id]);
   if (loading) return <View style={styles.center}><ActivityIndicator /><Text>Loading doctor...</Text></View>;
-  const specialty = doctor?.specialty || normalizeSpecializationName(doctor?.specialization);
+  const specialties = formatSpecialties(doctor?.specialties);
   const profilePicture = typeof doctor?.profile_picture === 'string'
     ? mediaUrl(doctor.profile_picture)
     : null;
@@ -58,7 +58,7 @@ export default function DoctorDetailScreen() {
         contentFit="cover"
       />
       <Text style={styles.title}>{doctor.professional_name || 'Doctor name unavailable'}</Text>
-      <Text style={styles.specialty}>{specialty || 'Specialty not listed'}</Text>
+      <Text style={styles.specialty}>{specialties}</Text>
       <Text>{doctor.bio || 'No biography provided.'}</Text>
       <Text>Qualifications: {doctor.qualifications || 'Not listed'}</Text>
       <Text>Experience: {typeof doctor.experience_years === 'number' ? `${doctor.experience_years} years` : 'Not listed'}</Text>
