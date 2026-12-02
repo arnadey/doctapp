@@ -4,10 +4,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { domainApi } from '@/api/domain';
+import { Brand } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import type { AvailabilitySlot, Chamber, Doctor } from '@/types/domain';
 import { errorMessage, formatLocalTime, localDateInput } from '@/utils/domain';
 
 export default function AvailabilityScreen() {
+  const theme = useTheme();
   const { doctorId } = useLocalSearchParams<{ doctorId: string }>();
   const [doctor, setDoctor] = useState<Doctor | null>(null);
   const [chamberId, setChamberId] = useState('');
@@ -70,10 +73,12 @@ export default function AvailabilityScreen() {
     <>
       <Stack.Screen options={{ title: 'Choose a time' }} />
       <ScrollView
+        style={{ backgroundColor: theme.background }}
         contentContainerStyle={styles.container}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load(true)} />}>
-        <Text style={styles.title}>{doctor?.professional_name || 'Availability'}</Text>
-        <Text style={styles.label}>Chamber</Text>
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load(true)} tintColor={Brand.primary} />}>
+        <Text style={[styles.title, { color: theme.text }]}>{doctor?.professional_name || 'Book appointment'}</Text>
+        <Text style={[styles.intro, { color: theme.textSecondary }]}>Choose a chamber, date and available time.</Text>
+        <Text style={[styles.label, { color: theme.text }]}>Chamber</Text>
         <View style={styles.chips}>
           {chambers.map((chamber: Chamber) => (
             <Pressable
@@ -81,16 +86,16 @@ export default function AvailabilityScreen() {
               accessibilityRole="button"
               accessibilityState={{ selected: chamberId === chamber.id }}
               onPress={() => setChamberId(chamber.id)}
-              style={[styles.chip, chamberId === chamber.id && styles.selectedChip]}>
-              <Text style={[styles.chipText, chamberId === chamber.id && styles.selectedChipText]}>
+              style={[styles.chip, { borderColor: theme.backgroundSelected, backgroundColor: theme.backgroundElement }, chamberId === chamber.id && styles.selectedChip]}>
+              <Text style={[styles.chipText, { color: theme.text }, chamberId === chamber.id && styles.selectedChipText]}>
                 {chamber.chamber_name || chamber.address || 'Chamber'}
               </Text>
             </Pressable>
           ))}
         </View>
-        <Text style={styles.label}>Date</Text>
-        <Pressable accessibilityRole="button" style={styles.dateButton} onPress={() => setDatePicker(true)}>
-          <Text style={styles.dateText}>{date}</Text>
+        <Text style={[styles.label, { color: theme.text }]}>Date</Text>
+        <Pressable accessibilityRole="button" style={[styles.dateButton, { borderColor: theme.backgroundSelected, backgroundColor: theme.backgroundElement }]} onPress={() => setDatePicker(true)}>
+          <Text style={[styles.dateText, { color: theme.text }]}>{date}</Text>
         </Pressable>
         {datePicker && (
           <DateTimePicker
@@ -103,17 +108,17 @@ export default function AvailabilityScreen() {
             }}
           />
         )}
-        <Text style={styles.timezone}>Times shown in your local timezone</Text>
+        <Text style={[styles.timezone, { color: theme.textSecondary }]}>Times shown in your local timezone</Text>
         {loading && slots.length === 0 ? (
-          <View style={styles.center}><ActivityIndicator /><Text>Loading availability...</Text></View>
+          <View style={styles.center}><ActivityIndicator color={Brand.primary} /><Text style={{ color: theme.textSecondary }}>Loading availability...</Text></View>
         ) : error ? (
           <View style={styles.center}>
-            <Text style={styles.errorTitle}>Availability unavailable</Text>
+            <Text style={[styles.errorTitle, { color: theme.text }]}>Availability unavailable</Text>
             <Text style={styles.error}>{error}</Text>
             <Pressable style={styles.retry} onPress={() => void load()}><Text style={styles.retryText}>Retry</Text></Pressable>
           </View>
         ) : slots.length === 0 ? (
-          <View style={styles.center}><Text style={styles.errorTitle}>No available slots</Text><Text>No openings are available for this chamber and date.</Text></View>
+          <View style={styles.center}><Text style={[styles.errorTitle, { color: theme.text }]}>No available slots</Text><Text style={{ color: theme.textSecondary }}>No openings are available for this chamber and date.</Text></View>
         ) : (
           <View style={styles.slots}>
             {slots.map((slot) => (
@@ -122,9 +127,9 @@ export default function AvailabilityScreen() {
                 accessibilityRole="button"
                 accessibilityLabel={`Select ${formatLocalTime(slot.start_at)}, ${slot.duration_minutes} minutes`}
                 onPress={() => selectSlot(slot)}
-                style={styles.slot}>
+                style={[styles.slot, { backgroundColor: theme.backgroundElement }]}>
                 <Text style={styles.slotTime}>{formatLocalTime(slot.start_at)}</Text>
-                <Text style={styles.slotDuration}>{slot.duration_minutes} min</Text>
+                <Text style={[styles.slotDuration, { color: theme.textSecondary }]}>{slot.duration_minutes} min</Text>
               </Pressable>
             ))}
           </View>
@@ -137,22 +142,23 @@ export default function AvailabilityScreen() {
 const styles = StyleSheet.create({
   container: { flexGrow: 1, padding: 20, gap: 12 },
   title: { fontSize: 24, fontWeight: '700' },
+  intro: { fontSize: 13, marginTop: -7 },
   label: { fontWeight: '700', marginTop: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { minHeight: 44, borderWidth: 1, borderColor: '#D8DAE0', borderRadius: 10, paddingHorizontal: 12, justifyContent: 'center' },
-  selectedChip: { backgroundColor: '#1769aa', borderColor: '#1769aa' },
-  chipText: { color: '#202124' },
+  chip: { minHeight: 44, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, justifyContent: 'center' },
+  selectedChip: { backgroundColor: Brand.primary, borderColor: Brand.primary },
+  chipText: { fontSize: 14 },
   selectedChipText: { color: '#fff', fontWeight: '700' },
-  dateButton: { minHeight: 48, borderWidth: 1, borderColor: '#D8DAE0', borderRadius: 10, justifyContent: 'center', paddingHorizontal: 12 },
+  dateButton: { minHeight: 48, borderWidth: 1, borderRadius: 14, justifyContent: 'center', paddingHorizontal: 12 },
   dateText: { fontWeight: '600' },
   timezone: { color: '#60646C', fontSize: 12 },
   center: { alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 32 },
   slots: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  slot: { width: '47%', minHeight: 72, borderWidth: 1, borderColor: '#1769aa', borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  slotTime: { color: '#1769aa', fontWeight: '800', fontSize: 16 },
-  slotDuration: { color: '#60646C', marginTop: 3 },
+  slot: { width: '47%', minHeight: 72, borderWidth: 1, borderColor: Brand.primary, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  slotTime: { color: Brand.primary, fontWeight: '800', fontSize: 16 },
+  slotDuration: { marginTop: 3 },
   errorTitle: { fontSize: 18, fontWeight: '700' },
   error: { color: '#b00020', textAlign: 'center' },
-  retry: { minHeight: 48, borderRadius: 10, backgroundColor: '#1769aa', paddingHorizontal: 24, justifyContent: 'center' },
+  retry: { minHeight: 48, borderRadius: 14, backgroundColor: Brand.primary, paddingHorizontal: 24, justifyContent: 'center' },
   retryText: { color: '#fff', fontWeight: '700' },
 });

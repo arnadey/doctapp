@@ -1,0 +1,115 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Home"
+    },
+    {
+      "file": "Search.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Search results"
+    },
+    {
+      "file": "Filters.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Filters"
+    },
+    {
+      "file": "Hospitals.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Browse by hospital"
+    },
+    {
+      "file": "Profile.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Doctor profile"
+    },
+    {
+      "file": "Book.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Book a slot"
+    },
+    {
+      "file": "Done.dc.html",
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Confirmation"
+    },
+    {
+      "file": "Dash.dc.html",
+      "x": 0,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Dashboard"
+    },
+    {
+      "file": "DAppts.dc.html",
+      "x": 470,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Manage appointments"
+    },
+    {
+      "file": "DSched.dc.html",
+      "x": 940,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Manage schedule"
+    },
+    {
+      "file": "DProfile.dc.html",
+      "x": 1410,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Edit doctor profile"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 3210,
+      "text": "DoctorBook — Android app UI",
+      "kind": "title1"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": 1040,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Doctor app — dashboard, schedule & appointments",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

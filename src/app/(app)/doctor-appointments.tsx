@@ -3,11 +3,14 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { domainApi } from '@/api/domain';
 import { useAuth } from '@/context/auth';
+import { Brand } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import { roleName, errorMessage } from '@/utils/domain';
 import type { Appointment, Doctor } from '@/types/domain';
 import { AppointmentCard } from '@/components/appointment-card';
 
 export default function ManagedAppointmentsScreen() {
+  const theme = useTheme();
   const { user } = useAuth();
   const role = roleName(user?.role ?? '');
   const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -59,23 +62,23 @@ export default function ManagedAppointmentsScreen() {
   return (
     <>
       <Stack.Screen options={{ title: role === 'assistant' ? 'Associated appointments' : 'Doctor appointments' }} />
-      <View style={styles.container}>
+      <View style={[styles.container, { backgroundColor: theme.background }]}>
         {role === 'assistant' && doctors.length > 0 ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.selectors}>
             {doctors.map((doctor) => (
-              <Pressable key={doctor.id} onPress={() => setDoctorId(doctor.id)} style={[styles.selector, doctorId === doctor.id && styles.selected]}>
-                <Text style={doctorId === doctor.id ? styles.selectedText : undefined}>{doctor.professional_name || 'Doctor'}</Text>
+              <Pressable key={doctor.id} onPress={() => setDoctorId(doctor.id)} style={[styles.selector, { borderColor: theme.backgroundSelected }, doctorId === doctor.id && styles.selected]}>
+                <Text style={doctorId === doctor.id ? styles.selectedText : { color: theme.text }}>{doctor.professional_name || 'Doctor'}</Text>
               </Pressable>
             ))}
           </ScrollView>
         ) : null}
         {loading ? (
-          <View style={styles.center}><ActivityIndicator /><Text>Loading appointments...</Text></View>
+          <View style={styles.center}><ActivityIndicator color={Brand.primary} /><Text style={{ color: theme.textSecondary }}>Loading appointments...</Text></View>
         ) : error ? (
           <View style={styles.center}><Text style={styles.error}>{error}</Text><Pressable style={styles.retry} onPress={() => void load()}><Text style={styles.retryText}>Retry</Text></Pressable></View>
         ) : (
           <ScrollView contentContainerStyle={styles.list} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load(true)} />}>
-            {visible.length === 0 ? <View style={styles.center}><Text>No appointments found.</Text></View> : visible.map((appointment) => (
+            {visible.length === 0 ? <View style={styles.center}><Text style={{ color: theme.textSecondary }}>No appointments found.</Text></View> : visible.map((appointment) => (
               <View key={appointment.id} style={styles.item}>
                 <AppointmentCard appointment={appointment} onPress={() => router.push({ pathname: '/(app)/appointment/[id]', params: { id: appointment.id } } as never)} />
                 <View style={styles.actions}>
@@ -98,18 +101,18 @@ export default function ManagedAppointmentsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   selectors: { gap: 8, paddingHorizontal: 16, paddingVertical: 12 },
-  selector: { minHeight: 44, borderWidth: 1, borderColor: '#D8DAE0', borderRadius: 999, paddingHorizontal: 14, justifyContent: 'center' },
-  selected: { backgroundColor: '#1769aa', borderColor: '#1769aa' },
+  selector: { minHeight: 44, borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, justifyContent: 'center' },
+  selected: { backgroundColor: Brand.primary, borderColor: Brand.primary },
   selectedText: { color: '#fff', fontWeight: '700' },
   list: { flexGrow: 1, padding: 16, gap: 12 },
   item: { gap: 8 },
   actions: { flexDirection: 'row', gap: 8 },
-  primary: { minHeight: 44, borderRadius: 8, backgroundColor: '#1769aa', paddingHorizontal: 16, justifyContent: 'center' },
+  primary: { minHeight: 44, borderRadius: 12, backgroundColor: Brand.primary, paddingHorizontal: 16, justifyContent: 'center' },
   primaryText: { color: '#fff', fontWeight: '800' },
   secondary: { minHeight: 44, borderRadius: 8, borderWidth: 1, borderColor: '#287d3c', paddingHorizontal: 16, justifyContent: 'center' },
   secondaryText: { color: '#287d3c', fontWeight: '800' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 24 },
   error: { color: '#b00020', textAlign: 'center' },
-  retry: { minHeight: 48, borderRadius: 8, backgroundColor: '#1769aa', paddingHorizontal: 16, justifyContent: 'center' },
+  retry: { minHeight: 48, borderRadius: 12, backgroundColor: Brand.primary, paddingHorizontal: 16, justifyContent: 'center' },
   retryText: { color: '#fff', fontWeight: '800' },
 });

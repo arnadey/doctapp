@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { mediaUrl } from '@/config/api';
-import { Colors, Spacing } from '@/constants/theme';
+import { Brand, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { Doctor } from '@/types/domain';
 import { formatFee, formatLanguages, normalizeSpecializationName } from '@/utils/domain';
@@ -39,7 +39,7 @@ export const DoctorCard = memo(function DoctorCard({ doctor, onPress }: DoctorCa
       ]}>
       <Image
         source={imageUri ? { uri: imageUri } : require('@/assets/images/icon.png')}
-        style={styles.image}
+        style={[styles.image, { backgroundColor: Brand.mint }]}
         contentFit="cover"
         transition={150}
       />
@@ -47,6 +47,7 @@ export const DoctorCard = memo(function DoctorCard({ doctor, onPress }: DoctorCa
         <Text style={[styles.name, { color: theme.text }]}>
           {doctor.professional_name || 'Doctor name unavailable'}
         </Text>
+<<<<<<< Updated upstream
         <Text style={[styles.specialty, { color: theme.textSecondary }]}>{specialty}</Text>
         <Text style={[styles.detail, { color: theme.text }]}>
           {typeof doctor.experience_years === 'number'
@@ -57,8 +58,12 @@ export const DoctorCard = memo(function DoctorCard({ doctor, onPress }: DoctorCa
           Fee: {formatFee(doctor.consultation_fee)}
         </Text>
         {doctor.qualifications ? (
+=======
+        <Text style={[styles.specialty, { color: theme.textSecondary }]}>{specialties}</Text>
+        {typeof doctor.experience_years === 'number' ? (
+>>>>>>> Stashed changes
           <Text style={[styles.detail, { color: theme.textSecondary }]}>
-            {doctor.qualifications}
+            {doctor.experience_years} years experience
           </Text>
         ) : null}
         {hospitals.length > 0 ? (
@@ -77,10 +82,11 @@ export const DoctorCard = memo(function DoctorCard({ doctor, onPress }: DoctorCa
           </Text>
         ) : null}
         {doctor.verification_status ? (
-          <Text style={[styles.status, { color: doctor.verification_status === 'APPROVED' ? '#20875f' : theme.textSecondary }]}>
+          <Text style={[styles.status, { color: doctor.verification_status === 'APPROVED' ? Brand.primary : theme.textSecondary }]}>
             {doctor.verification_status}
           </Text>
         ) : null}
+        <Text style={styles.fee}>{formatFee(doctor.consultation_fee)}</Text>
       </View>
     </Pressable>
   );
@@ -93,18 +99,18 @@ const styles = StyleSheet.create({
     borderRadius: Spacing.three,
     padding: Spacing.three,
     marginHorizontal: Spacing.three,
-    marginBottom: Spacing.three,
+    marginBottom: Spacing.two,
   },
   pressed: { opacity: 0.75 },
   image: {
-    width: 84,
-    height: 84,
-    borderRadius: 42,
-    backgroundColor: Colors.light.backgroundSelected,
+    width: 60,
+    height: 60,
+    borderRadius: 15,
   },
-  content: { flex: 1, marginLeft: Spacing.three, gap: 3 },
-  name: { fontSize: 18, fontWeight: '700' },
-  specialty: { fontSize: 15, fontWeight: '600' },
-  detail: { fontSize: 14, lineHeight: 20 },
+  content: { flex: 1, marginLeft: Spacing.two, gap: 3 },
+  name: { fontSize: 15, fontWeight: '700' },
+  specialty: { fontSize: 12, fontWeight: '600' },
+  detail: { fontSize: 12, lineHeight: 17 },
   status: { fontSize: 12, fontWeight: '700', marginTop: 4 },
+  fee: { color: Brand.primary, fontSize: 14, fontWeight: '700', marginTop: 2 },
 });
