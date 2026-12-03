@@ -3,9 +3,9 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 
 import { Brand } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import type { DoctorSpecialtyOption } from '@/types/domain';
+import type { DoctorSpecialization } from '@/types/domain';
 
-export type SpecialtyChoice = DoctorSpecialtyOption & { current?: boolean };
+export type SpecialtyChoice = DoctorSpecialization & { current?: boolean };
 
 type Props = {
   options: SpecialtyChoice[];

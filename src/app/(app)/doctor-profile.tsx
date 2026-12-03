@@ -4,19 +4,11 @@ import { ActivityIndicator, Button, Image, ScrollView, StyleSheet, Text, TextInp
 import * as ImagePicker from 'expo-image-picker';
 import { File } from 'expo-file-system';
 import { domainApi } from '@/api/domain';
-<<<<<<< Updated upstream
-import { mediaUrl } from '@/config/api';
-import { useAuth } from '@/context/auth';
-import type { Doctor } from '@/types/domain';
-=======
 import { Brand } from '@/constants/theme';
-import { SpecialtyMultiSelect, type SpecialtyChoice } from '@/components/specialty-multi-select';
 import { mediaUrl } from '@/config/api';
 import { useAuth } from '@/context/auth';
 import { useTheme } from '@/hooks/use-theme';
-import { useFilterOptions } from '@/hooks/use-filter-options';
-import type { Doctor, DoctorSpecialtyValue } from '@/types/domain';
->>>>>>> Stashed changes
+import type { Doctor } from '@/types/domain';
 import { errorMessage, roleName } from '@/utils/domain';
 
 export default function DoctorProfileScreen() {
@@ -88,23 +80,7 @@ export default function DoctorProfileScreen() {
   };
 
   const picture = image?.uri || mediaUrl(doctor?.profile_picture ?? null);
-<<<<<<< Updated upstream
-  return <ScrollView contentContainerStyle={styles.container}>
-=======
-  const specialtyOptions: SpecialtyChoice[] = [...filterOptions.options.specialties];
-  const knownSpecialtyIds = new Set(specialtyOptions.map((option) => option.id));
-  (doctor?.specialties ?? []).forEach((value) => {
-    const id = specialtyId(value);
-    if (!knownSpecialtyIds.has(id)) {
-      specialtyOptions.push({
-        id,
-        name: typeof value === 'string' ? value : value.name,
-        current: true,
-      });
-    }
-  });
   return <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={styles.container}>
->>>>>>> Stashed changes
     <Text style={styles.status}>Verification status: {user.account_status === 'active' ? 'Approved' : user.account_status}</Text>
     {picture && <Image source={{ uri: picture }} style={styles.image} />}
     <Button title="Choose profile picture" onPress={() => void pickImage()} disabled={saving} />

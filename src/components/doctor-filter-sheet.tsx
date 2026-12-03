@@ -1,11 +1,6 @@
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-<<<<<<< Updated upstream
-import { Spacing } from '@/constants/theme';
-=======
-import { SpecialtyMultiSelect } from '@/components/specialty-multi-select';
 import { Brand, Spacing } from '@/constants/theme';
->>>>>>> Stashed changes
 import { useTheme } from '@/hooks/use-theme';
 import type { DoctorHospitalOption, DoctorSpecialization } from '@/types/domain';
 

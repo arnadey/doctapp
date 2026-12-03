@@ -6,13 +6,7 @@ import {
   TabTriggerSlotProps,
   TabListProps,
 } from 'expo-router/ui';
-<<<<<<< Updated upstream
-import { SymbolView } from 'expo-symbols';
-import { Pressable, useColorScheme, View, StyleSheet } from 'react-native';
-=======
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useEffect, useState } from 'react';
->>>>>>> Stashed changes
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Brand, Spacing } from '@/constants/theme';
 import { useAuth } from '@/context/auth';
@@ -63,16 +57,7 @@ export function CustomTabList(props: TabListProps) {
 }
 
 const styles = StyleSheet.create({
-<<<<<<< Updated upstream
-  tabListContainer: {
-=======
-  avatar: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-  },
   tabBar: {
->>>>>>> Stashed changes
     position: 'absolute',
     bottom: 12,
     left: 0,

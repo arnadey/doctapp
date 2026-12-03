@@ -31,14 +31,10 @@ export default function ProfileScreen() {
   };
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void load(); }, [user?.id]);
-<<<<<<< Updated upstream
-  if (!user) return null;
-=======
   if (!user) return <View style={[styles.center, { backgroundColor: theme.background }]}>
     <Text style={styles.title}>Welcome to DocTapp</Text>
     <Link href="/(auth)/login" style={styles.signInLink}>Sign in</Link>
   </View>;
->>>>>>> Stashed changes
   const role = roleName(user.role);
   if (loading) return <View style={[styles.center, { backgroundColor: theme.background }]}><ActivityIndicator color={Brand.primary} /><Text style={{ color: theme.textSecondary }}>Loading profile...</Text></View>;
   const profileImageUrl = mediaUrl(role === 'patient' ? patient?.profile_picture ?? null : user.profile_image);
@@ -80,14 +76,9 @@ const styles = StyleSheet.create({
   profileHero: { alignItems: 'center', borderWidth: 1, borderRadius: 18, padding: 20, gap: 8 },
   image: { width: 80, height: 80, borderRadius: 40, alignSelf: 'center', backgroundColor: '#BFE3DE' },
   title: { fontSize: 28, fontWeight: '700', textAlign: 'center' },
-<<<<<<< Updated upstream
-  link: { color: '#1769aa', paddingVertical: 10 },
-  error: { color: '#b00020' },
-=======
   sectionTitle: { fontSize: 18, fontWeight: '700', marginTop: 4 },
   detailsCard: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 10 },
   link: { color: Brand.primary, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 14, fontWeight: '600' },
   signInLink: { color: Brand.primary, fontSize: 16, fontWeight: '700', paddingVertical: 12 },
   error: { color: Brand.danger },
->>>>>>> Stashed changes
 });
