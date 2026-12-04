@@ -4,12 +4,15 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, T
 
 import { domainApi } from '@/api/domain';
 import { AppointmentCard } from '@/components/appointment-card';
+import { Brand } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import type { Appointment } from '@/types/domain';
 import { errorMessage } from '@/utils/domain';
 
 type Filter = 'upcoming' | 'completed' | 'cancelled' | 'all';
 
 export default function MyAppointmentsScreen() {
+  const theme = useTheme();
   const [filter, setFilter] = useState<Filter>('upcoming');
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,21 +47,29 @@ export default function MyAppointmentsScreen() {
   return (
     <>
       <Stack.Screen options={{ title: 'My appointments' }} />
-      <View style={styles.container}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
+      <View style={[styles.container, { backgroundColor: theme.background }]}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.filterBar}
+          contentContainerStyle={styles.filters}>
           {(['upcoming', 'completed', 'cancelled', 'all'] as Filter[]).map((item) => (
             <Pressable
               key={item}
               accessibilityRole="button"
               accessibilityState={{ selected: filter === item }}
               onPress={() => setFilter(item)}
-              style={[styles.filter, filter === item && styles.filterSelected]}>
-              <Text style={[styles.filterText, filter === item && styles.filterTextSelected]}>{item}</Text>
+              style={[
+                styles.filter,
+                { borderColor: theme.backgroundSelected },
+                filter === item && styles.filterSelected,
+              ]}>
+              <Text style={[styles.filterText, { color: theme.text }, filter === item && styles.filterTextSelected]}>{item}</Text>
             </Pressable>
           ))}
         </ScrollView>
         {loading ? (
-          <View style={styles.center}><ActivityIndicator /><Text>Loading appointments...</Text></View>
+          <View style={styles.center}><ActivityIndicator color={Brand.primary} /><Text style={{ color: theme.textSecondary }}>Loading appointments...</Text></View>
         ) : error ? (
           <View style={styles.center}>
             <Text style={styles.errorTitle}>Unable to load appointments</Text>
@@ -70,7 +81,7 @@ export default function MyAppointmentsScreen() {
             contentContainerStyle={styles.list}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load(true)} />}>
             {filtered.length === 0 ? (
-              <View style={styles.center}><Text style={styles.errorTitle}>No appointments</Text><Text>There are no appointments in this filter.</Text></View>
+              <View style={styles.center}><Text style={[styles.errorTitle, { color: theme.text }]}>No appointments</Text><Text style={{ color: theme.textSecondary }}>There are no appointments in this filter.</Text></View>
             ) : filtered.map((appointment) => (
               <AppointmentCard
                 key={appointment.id}

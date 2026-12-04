@@ -1,10 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { Brand } from '@/constants/theme';
 
 const colors: Record<string, string> = {
-  PENDING: '#9A6700',
-  CONFIRMED: '#1769aa',
-  CANCELLED: '#b00020',
-  COMPLETED: '#287d3c',
+  PENDING: '#A56A00',
+  CONFIRMED: Brand.primary,
+  CANCELLED: Brand.danger,
+  COMPLETED: '#287D5A',
   NO_SHOW: '#7a4eab',
 };
 

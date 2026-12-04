@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { Alert, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import DateTimePicker, { DateTimePickerChangeEvent } from '@react-native-community/datetimepicker';
 import { domainApi } from '@/api/domain';
+import { Brand } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import type { Chamber, DoctorSchedule } from '@/types/domain';
 import { errorMessage, schedulesOverlap, timeToMinutes } from '@/utils/domain';
 
@@ -22,6 +24,7 @@ function formatTime(date: Date): string {
 }
 
 export default function SchedulesScreen() {
+  const theme = useTheme();
   const [items, setItems] = useState<DoctorSchedule[]>([]);
   const [chambers, setChambers] = useState<Chamber[]>([]);
   const [loading, setLoading] = useState(true);
@@ -169,7 +172,7 @@ export default function SchedulesScreen() {
   return (
     <>
       <Stack.Screen options={{ title: 'Schedules' }} />
-      <ScrollView contentContainerStyle={styles.container} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load(true)} />}>
+      <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={styles.container} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load(true)} tintColor={Brand.primary} />}>
         {error ? <Text style={styles.error}>{error}</Text> : null}
         {items.map((item) => (
           <View key={item.id} style={styles.card}>
@@ -252,27 +255,27 @@ export default function SchedulesScreen() {
 
 const styles = StyleSheet.create({
   container: { flexGrow: 1, padding: 16, gap: 12 },
-  card: { borderWidth: 1, borderColor: '#D8DAE0', borderRadius: 12, padding: 14, gap: 5 },
+  card: { borderWidth: 1, borderColor: Brand.border, borderRadius: 16, padding: 15, gap: 5, backgroundColor: '#fff' },
   cardTitle: { fontSize: 17, fontWeight: '700' },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
-  secondary: { minHeight: 44, borderRadius: 8, borderWidth: 1, borderColor: '#1769aa', paddingHorizontal: 12, justifyContent: 'center' },
-  secondaryText: { color: '#1769aa', fontWeight: '700' },
-  danger: { minHeight: 44, borderRadius: 8, backgroundColor: '#b00020', paddingHorizontal: 12, justifyContent: 'center' },
+  secondary: { minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: Brand.primary, paddingHorizontal: 12, justifyContent: 'center' },
+  secondaryText: { color: Brand.primary, fontWeight: '700' },
+  danger: { minHeight: 44, borderRadius: 12, backgroundColor: Brand.danger, paddingHorizontal: 12, justifyContent: 'center' },
   dangerText: { color: '#fff', fontWeight: '700' },
-  form: { borderTopWidth: 1, borderTopColor: '#D8DAE0', paddingTop: 16, gap: 6 },
+  form: { borderTopWidth: 1, borderTopColor: Brand.border, paddingTop: 16, gap: 6 },
   formTitle: { fontSize: 20, fontWeight: '700' },
   label: { color: '#60646C', marginTop: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { minHeight: 44, borderWidth: 1, borderColor: '#D8DAE0', borderRadius: 8, paddingHorizontal: 12, justifyContent: 'center' },
-  selected: { backgroundColor: '#1769aa', borderColor: '#1769aa' },
+  chip: { minHeight: 44, borderWidth: 1, borderColor: Brand.mutedBorder, borderRadius: 12, paddingHorizontal: 12, justifyContent: 'center' },
+  selected: { backgroundColor: Brand.primary, borderColor: Brand.primary },
   selectedText: { color: '#fff', fontWeight: '700' },
-  input: { minHeight: 48, borderWidth: 1, borderColor: '#D8DAE0', borderRadius: 8, paddingHorizontal: 12 },
-  timeButton: { minHeight: 48, borderWidth: 1, borderColor: '#D8DAE0', borderRadius: 8, paddingHorizontal: 12, justifyContent: 'center' },
+  input: { minHeight: 48, borderWidth: 1, borderColor: Brand.mutedBorder, borderRadius: 12, paddingHorizontal: 12 },
+  timeButton: { minHeight: 48, borderWidth: 1, borderColor: Brand.mutedBorder, borderRadius: 12, paddingHorizontal: 12, justifyContent: 'center' },
   timeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   timeButtonFlex: { flex: 1 },
-  clearTime: { minHeight: 44, borderWidth: 1, borderColor: '#1769aa', borderRadius: 8, paddingHorizontal: 10, justifyContent: 'center' },
+  clearTime: { minHeight: 44, borderWidth: 1, borderColor: Brand.primary, borderRadius: 12, paddingHorizontal: 10, justifyContent: 'center' },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 },
-  primary: { minHeight: 48, borderRadius: 8, backgroundColor: '#1769aa', paddingHorizontal: 16, justifyContent: 'center' },
+  primary: { minHeight: 48, borderRadius: 12, backgroundColor: Brand.primary, paddingHorizontal: 16, justifyContent: 'center' },
   primaryText: { color: '#fff', fontWeight: '800' },
-  error: { color: '#b00020' },
+  error: { color: Brand.danger },
 });

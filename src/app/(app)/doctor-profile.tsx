@@ -16,6 +16,7 @@ function specialtyId(value: DoctorSpecialtyValue): string {
 }
 
 export default function DoctorProfileScreen() {
+  const theme = useTheme();
   const { user } = useAuth();
   const isDoctor = Boolean(user && roleName(user.role) === 'doctor');
   const userId = user?.id;
@@ -138,7 +139,7 @@ const styles = StyleSheet.create({
   optionState: { alignItems: 'center', gap: 8 },
   multiline: { minHeight: 80, textAlignVertical: 'top' },
   image: { width: 120, height: 120, borderRadius: 60, alignSelf: 'center' },
-  status: { textAlign: 'center', color: '#1769aa', fontWeight: '700' },
-  error: { color: '#b00020' },
-  success: { color: '#176b3a' },
+  status: { textAlign: 'center', color: Brand.primary, fontWeight: '700' },
+  error: { color: Brand.danger },
+  success: { color: Brand.primaryDark },
 });

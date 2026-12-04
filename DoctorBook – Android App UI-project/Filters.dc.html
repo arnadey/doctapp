@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Filters</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,sans-serif}
+.s{width:390px;height:844px;box-sizing:border-box;background:#F5F8F7;color:#10201E;padding:20px 20px 104px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative;font-size:14px}
+h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:17px}
+.c{background:#fff;border-radius:16px;padding:12px;display:flex;gap:12px;border:1px solid #E1EAE8;align-items:center}
+.av{width:56px;height:56px;border-radius:14px;background:#BFE3DE;flex:none}
+.r{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}
+.p{padding:10px 14px;border-radius:999px;background:#fff;border:1px solid #C5D4D1;font:13px Inter,sans-serif;color:#10201E;white-space:nowrap}
+.on{background:#0E7C72;color:#fff;border-color:#0E7C72}
+.b{background:#0E7C72;color:#fff;border:0;border-radius:14px;height:52px;font:600 16px Inter,sans-serif;margin-top:auto}
+.o{background:#fff;color:#0E7C72;border:1.5px solid #0E7C72;margin-top:0}
+.t{font-size:12px;color:#51625F}.tl{color:#0E7C72;font-weight:700}
+.in{height:48px;border-radius:14px;border:1px solid #C5D4D1;background:#fff;padding:0 14px;font:14px Inter,sans-serif;width:100%;box-sizing:border-box}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g .p{text-align:center}
+.n{position:absolute;left:16px;right:16px;bottom:16px;height:64px;background:#fff;border:1px solid #E1EAE8;border-radius:32px;box-shadow:0 8px 24px rgba(16,32,30,.18);display:flex;justify-content:space-around;align-items:center}
+.n button{width:48px;height:48px;border-radius:50%;background:none;border:0;color:#51625F;display:grid;place-items:center;padding:0}.n .a{background:#0E7C72;color:#fff}
+.ic{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+.col{flex-direction:column;align-items:flex-start;gap:4px}.f{flex:1}
+</style>
+</helmet>
+<div class="s"><div class="r"><button class="p ic" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><h2>Filters</h2></div><h2>Speciality</h2><div class="r" style="overflow:hidden"><button class="p on">Cardiology</button><button class="p">Dental</button><button class="p">Eye</button></div><h2>Hospital</h2><label class="r"><input type="checkbox" checked=""> City General Hospital</label><label class="r"><input type="checkbox"> Lakeside Medical Center</label><label class="r"><input type="checkbox"> Green Valley Clinic</label><h2>Consultation fee</h2><div style="height:6px;border-radius:3px;background:#C5D4D1;position:relative"><div style="position:absolute;left:15%;right:35%;top:0;bottom:0;background:#0E7C72;border-radius:3px"></div></div><div class="r sp"><span class="t">৳ 500</span><span class="t">৳ 1,500</span></div><h2>Availability</h2><div class="r" style="overflow:hidden"><button class="p">Today</button><button class="p on">Tomorrow</button><button class="p">This week</button></div><button class="b">Show results</button></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic{renderVals(){return {};}}
+</script>
+</body>
+</html>

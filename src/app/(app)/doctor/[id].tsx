@@ -4,10 +4,13 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { Image } from 'expo-image';
 import { domainApi } from '@/api/domain';
 import { mediaUrl } from '@/config/api';
+import { Brand } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import type { Doctor } from '@/types/domain';
 import { errorMessage, formatDate, formatFee, formatLanguages, formatSpecialties } from '@/utils/domain';
 
 export default function DoctorDetailScreen() {
+  const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [doctor, setDoctor] = useState<Doctor | null>(null);
   const [loading, setLoading] = useState(true);
@@ -32,7 +35,7 @@ export default function DoctorDetailScreen() {
   const validProfilePicture = profilePicture && /^https?:\/\//i.test(profilePicture)
     ? profilePicture
     : null;
-  return <><Stack.Screen options={{ title: doctor?.professional_name ?? 'Doctor' }} /><ScrollView contentContainerStyle={styles.container}>
+  return <><Stack.Screen options={{ title: doctor?.professional_name ?? 'Doctor' }} /><ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={styles.container}>
     {!!error && <View style={styles.errorState}>
       <Text style={styles.error}>{error}</Text>
       <Pressable
@@ -67,7 +70,7 @@ export default function DoctorDetailScreen() {
       {doctor.hospitals?.length ? <Text>Hospitals: {doctor.hospitals.map((hospital) => hospital.name).join(', ')}</Text> : null}
       {doctor.chambers?.length ? <Text>Chambers: {doctor.chambers.map((chamber) => chamber.chamber_name || chamber.address).filter(Boolean).join(', ')}</Text> : null}
       {doctor.verification_status ? <Text>Verification: {doctor.verification_status}</Text> : null}
-      <Text>Updated: {formatDate(doctor.updated_at)}</Text>
+      {doctor.updated_at ? <Text style={[styles.updated, { color: theme.textSecondary }]}>Profile updated {formatDate(doctor.updated_at)}</Text> : null}
       {doctor.verification_status === 'APPROVED' && doctor.chambers?.some((chamber) => chamber.active !== false) && (
         <Pressable
           accessibilityRole="button"
@@ -85,15 +88,26 @@ export default function DoctorDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: 24, gap: 12 },
+  container: { flexGrow: 1, padding: 20, gap: 12 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 },
-  image: { width: 120, height: 120, borderRadius: 60, alignSelf: 'center' },
-  title: { fontSize: 28, fontWeight: '700', textAlign: 'center' },
-  specialty: { textAlign: 'center', color: '#1769aa', fontWeight: '700' },
-  error: { color: '#b00020' },
+  profileCard: { alignItems: 'center', borderWidth: 1, borderRadius: 18, padding: 18, gap: 8 },
+  image: { width: 88, height: 88, borderRadius: 24, alignSelf: 'center', backgroundColor: Brand.mint },
+  title: { fontSize: 23, fontWeight: '700', textAlign: 'center' },
+  specialty: { textAlign: 'center', color: Brand.primary, fontWeight: '700' },
+  metrics: { flexDirection: 'row', gap: 10 },
+  metric: { flex: 1, minHeight: 76, borderWidth: 1, borderRadius: 15, padding: 12, justifyContent: 'center', gap: 4 },
+  metricValue: { fontSize: 17, fontWeight: '700' },
+  metricValueAccent: { color: Brand.primary, fontSize: 15, fontWeight: '700' },
+  metricLabel: { fontSize: 11 },
+  infoCard: { borderWidth: 1, borderRadius: 16, padding: 15, gap: 8 },
+  sectionTitle: { fontSize: 17, fontWeight: '700' },
+  body: { fontSize: 14, lineHeight: 20 },
+  label: { fontSize: 12, marginTop: 5 },
+  updated: { fontSize: 12 },
+  error: { color: Brand.danger },
   errorState: { alignItems: 'center', gap: 8 },
-  retry: { minHeight: 48, borderRadius: 10, backgroundColor: '#1769aa', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+  retry: { minHeight: 48, borderRadius: 14, backgroundColor: Brand.primary, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   retryText: { color: '#fff', fontWeight: '700' },
-  bookButton: { minHeight: 52, marginTop: 8, borderRadius: 12, backgroundColor: '#1769aa', alignItems: 'center', justifyContent: 'center' },
+  bookButton: { minHeight: 52, marginTop: 8, borderRadius: 14, backgroundColor: Brand.primary, alignItems: 'center', justifyContent: 'center' },
   bookText: { color: '#fff', fontWeight: '800', fontSize: 16 },
 });

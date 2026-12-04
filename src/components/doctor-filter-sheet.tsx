@@ -87,7 +87,7 @@ export function DoctorFilterSheet(props: Props) {
                       { borderColor: theme.backgroundSelected },
                       selected && styles.selected,
                     ]}>
-                    <Text style={{ color: selected ? '#1769aa' : theme.text }}>{option.name}</Text>
+                    <Text style={{ color: selected ? Brand.primary : theme.text }}>{option.name}</Text>
                   </Pressable>
                 );
               })}
@@ -108,7 +108,7 @@ export function DoctorFilterSheet(props: Props) {
                       { borderColor: theme.backgroundSelected },
                       selected && styles.selected,
                     ]}>
-                    <Text style={{ color: selected ? '#1769aa' : theme.text }}>{option.label}</Text>
+                    <Text style={{ color: selected ? Brand.primary : theme.text }}>{option.label}</Text>
                   </Pressable>
                 );
               })}
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     padding: Spacing.three,
   },
   title: { fontSize: 20, fontWeight: '700' },
-  primaryText: { color: '#1769aa', fontWeight: '700', padding: Spacing.two },
+  primaryText: { color: Brand.primary, fontWeight: '700', padding: Spacing.two },
   content: { paddingHorizontal: Spacing.three, paddingBottom: Spacing.three, gap: Spacing.two },
   optionState: { alignItems: 'center', gap: Spacing.one, paddingVertical: Spacing.two },
   error: { color: '#b00020', textAlign: 'center' },
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: 10,
   },
-  selected: { borderColor: '#1769aa', backgroundColor: '#e8f0fa' },
+  selected: { borderColor: Brand.primary, backgroundColor: Brand.softMint },
   actions: {
     flexDirection: 'row',
     gap: Spacing.two,
@@ -171,6 +171,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     minHeight: 48,
   },
-  apply: { backgroundColor: '#1769aa', borderColor: '#1769aa' },
+  apply: { backgroundColor: Brand.primary, borderColor: Brand.primary },
   applyText: { color: '#fff', fontWeight: '700' },
 });

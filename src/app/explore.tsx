@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DoctorCard } from '@/components/doctor-card';
 import { DoctorFilterSheet } from '@/components/doctor-filter-sheet';
-import { BottomTabInset, Spacing } from '@/constants/theme';
+import { Brand, BottomTabInset, Spacing } from '@/constants/theme';
 import { useDoctorList } from '@/hooks/use-doctor-list';
 import { useFilterOptions } from '@/hooks/use-filter-options';
 import { useTheme } from '@/hooks/use-theme';
@@ -23,7 +23,8 @@ import type { Doctor } from '@/types/domain';
 export default function DoctorsScreen() {
   const theme = useTheme();
   const safeAreaInsets = useSafeAreaInsets();
-  const [searchDraft, setSearchDraft] = useState('');
+  const params = useLocalSearchParams<{ search?: string; specialty?: string; hospital?: string }>();
+  const [searchDraft, setSearchDraft] = useState(params.search ?? '');
   const [search, setSearch] = useState('');
   const [draftSpecialties, setDraftSpecialties] = useState<string[]>([]);
   const [draftHospitals, setDraftHospitals] = useState<string[]>([]);
@@ -33,6 +34,20 @@ export default function DoctorsScreen() {
   const [ordering, setOrdering] = useState('');
   const [filterVisible, setFilterVisible] = useState(false);
   const filterOptions = useFilterOptions();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSearchDraft(params.search ?? '');
+      setSearch(params.search ?? '');
+      const selectedSpecialties = params.specialty ? [params.specialty] : [];
+      setSpecializations(selectedSpecialties);
+      setDraftSpecializations(selectedSpecialties);
+      const selectedHospitals = params.hospital ? [params.hospital] : [];
+      setHospitals(selectedHospitals);
+      setDraftHospitals(selectedHospitals);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [params.hospital, params.search, params.specialty]);
 
   useEffect(() => {
     const timer = setTimeout(() => setSearch(searchDraft), 400);
@@ -211,7 +226,7 @@ const styles = StyleSheet.create({
   filterButton: {
     minHeight: 48,
     borderRadius: 10,
-    backgroundColor: '#1769aa',
+    backgroundColor: Brand.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: Spacing.three,
@@ -225,7 +240,7 @@ const styles = StyleSheet.create({
   retryButton: {
     minHeight: 48,
     borderRadius: 10,
-    backgroundColor: '#1769aa',
+    backgroundColor: Brand.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: Spacing.four,

@@ -9,19 +9,29 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#10201E',
+    background: '#F5F8F7',
+    backgroundElement: '#FFFFFF',
+    backgroundSelected: '#E1EAE8',
+    textSecondary: '#51625F',
   },
   dark: {
     text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
+    background: '#101918',
+    backgroundElement: '#1A2624',
+    backgroundSelected: '#32413E',
     textSecondary: '#B0B4BA',
   },
+} as const;
+
+export const Brand = {
+  primary: '#0E7C72',
+  primaryDark: '#0A5F57',
+  mint: '#BFE3DE',
+  softMint: '#E3F2EF',
+  border: '#E1EAE8',
+  mutedBorder: '#C5D4D1',
+  danger: '#B42332',
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
@@ -61,5 +71,5 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
+export const BottomTabInset = Platform.select({ ios: 50, android: 80, web: 96 }) ?? 0;
 export const MaxContentWidth = 800;
