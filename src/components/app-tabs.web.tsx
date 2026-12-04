@@ -6,15 +6,33 @@ import {
   TabTriggerSlotProps,
   TabListProps,
 } from 'expo-router/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
+import { Image, Pressable, useColorScheme, View, StyleSheet } from 'react-native';
+import { useEffect, useState } from 'react';
 
 import { Brand, Spacing } from '@/constants/theme';
 import { useAuth } from '@/context/auth';
 import { roleName } from '@/utils/domain';
+import { domainApi } from '@/api/domain';
+import { mediaUrl } from '@/config/api';
 
 export default function AppTabs() {
   const { user } = useAuth();
   const role = user ? roleName(user.role) : '';
+  const [patientImage, setPatientImage] = useState<{ userId: string; url: string | null } | null>(null);
+  const accountProfileImageUrl = mediaUrl(user?.profile_image ?? null);
+
+  useEffect(() => {
+    if (!user || role !== 'patient') return;
+    const userId = String(user.id);
+    void domainApi.patientMe()
+      .then((patient) => setPatientImage({ userId, url: mediaUrl(patient.profile_picture) }))
+      .catch(() => setPatientImage({ userId, url: accountProfileImageUrl }));
+  }, [user, role, accountProfileImageUrl]);
+
+  const profileImageUrl = role === 'patient'
+    ? patientImage?.userId === String(user?.id) ? patientImage.url : accountProfileImageUrl
+    : accountProfileImageUrl;
   return (
     <Tabs>
       <TabSlot style={{ height: '100%' }} />
@@ -26,11 +44,12 @@ export default function AppTabs() {
           <TabTrigger name="explore" href="/explore" asChild>
             <TabButton>Doctors</TabButton>
           </TabTrigger>
-          {(role === 'doctor' || role === 'assistant') && (
-            <TabTrigger name="profile" href="/profile" asChild>
-              <TabButton>{role === 'doctor' ? 'Manage' : 'Doctors'}</TabButton>
-            </TabTrigger>
-          )}
+          <TabTrigger name="profile" href="/profile" asChild>
+            <TabButton>
+              {user && profileImageUrl ? <Image source={{ uri: profileImageUrl }} style={styles.avatar} /> : null}
+              {!user ? 'Sign in' : role === 'doctor' ? 'Manage' : role === 'assistant' ? 'Doctors' : 'Profile'}
+            </TabButton>
+          </TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>
@@ -57,7 +76,12 @@ export function CustomTabList(props: TabListProps) {
 }
 
 const styles = StyleSheet.create({
-  tabBar: {
+  avatar: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+  },
+  tabListContainer: {
     position: 'absolute',
     bottom: 12,
     left: 0,

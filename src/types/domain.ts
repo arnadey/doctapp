@@ -25,6 +25,7 @@ export type Doctor = {
   bio?: string | null;
   specialty?: string | null;
   specialization?: DoctorSpecialization | string | null;
+  specialties?: DoctorSpecialtyValue[] | null;
   qualifications?: string | null;
   experience_years?: number | null;
   consultation_fee?: string | number | null;
@@ -41,7 +42,7 @@ export type DoctorWrite = {
   professional_name: string;
   profile_picture?: string | null;
   bio?: string;
-  specialty: string;
+  specialties: string[];
   qualifications?: string;
   experience_years?: number;
   medical_registration_number: string;
@@ -99,7 +100,8 @@ export type DoctorSpecialization = {
   name: string;
 };
 
-export type DoctorSpecialtyOption = DoctorSpecialization | string;
+export type DoctorSpecialtyOption = DoctorSpecialization;
+export type DoctorSpecialtyValue = DoctorSpecialtyOption | string;
 
 export type DoctorHospitalOption = {
   id: string;
@@ -110,7 +112,8 @@ export type DoctorHospitalOption = {
 };
 
 export type DoctorFilterOptions = {
-  specializations: DoctorSpecialization[];
+  specialties: DoctorSpecialtyOption[];
+  specializations?: DoctorSpecialtyOption[];
   hospitals: DoctorHospitalOption[];
 };
 

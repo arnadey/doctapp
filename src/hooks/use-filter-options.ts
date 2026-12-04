@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError } from '@/types/auth';
 import { domainApi, type FilterOptionsResponse } from '@/api/domain';
-import type { DoctorHospitalOption, DoctorSpecialization } from '@/types/domain';
+import type { DoctorHospitalOption, DoctorSpecialtyOption } from '@/types/domain';
 
-function normalizeSpecialization(value: unknown): DoctorSpecialization | null {
-  if (typeof value === 'string' && value.trim()) return { id: value, name: value };
+function normalizeSpecialty(value: unknown): DoctorSpecialtyOption | null {
   if (value && typeof value === 'object') {
     const record = value as Record<string, unknown>;
     const name = typeof record.name === 'string' ? record.name : '';
-    const id = typeof record.id === 'string' ? record.id : name;
-    if (name) return { id, name };
+    const id = typeof record.id === 'string' ? record.id : '';
+    if (id && name) return { id, name };
   }
   return null;
 }
@@ -18,16 +17,16 @@ export function normalizeFilterOptions(payload: unknown): FilterOptionsResponse 
   const record = payload && typeof payload === 'object'
     ? payload as Record<string, unknown>
     : {};
-  const rawSpecializations = Array.isArray(record.specializations)
-    ? record.specializations
-    : [];
+  const rawSpecialties = Array.isArray(record.specialties)
+    ? record.specialties
+    : Array.isArray(record.specializations) ? record.specializations : [];
   const rawHospitals = Array.isArray(record.hospitals)
     ? record.hospitals
     : [];
 
-  const specializations = rawSpecializations
-    .map(normalizeSpecialization)
-    .filter((item): item is DoctorSpecialization => item !== null);
+  const specialties = rawSpecialties
+    .map(normalizeSpecialty)
+    .filter((item): item is DoctorSpecialtyOption => item !== null);
 
   const hospitals = rawHospitals.flatMap((value): DoctorHospitalOption[] => {
     if (!value || typeof value !== 'object') return [];
@@ -40,12 +39,12 @@ export function normalizeFilterOptions(payload: unknown): FilterOptionsResponse 
     }];
   });
 
-  return { specializations, hospitals };
+  return { specialties, hospitals };
 }
 
-export function useFilterOptions() {
+export function useFilterOptions(enabled = true) {
   const [options, setOptions] = useState<FilterOptionsResponse>({
-    specializations: [],
+    specialties: [],
     hospitals: [],
   });
   const [loading, setLoading] = useState(true);
@@ -64,7 +63,7 @@ export function useFilterOptions() {
           domainApi.doctorSpecialties(),
           domainApi.doctorHospitals(),
         ]);
-        payload = { specializations: specialties, hospitals };
+        payload = { specialties, hospitals };
       }
       setOptions(normalizeFilterOptions(payload));
     } catch (reason) {
@@ -75,11 +74,12 @@ export function useFilterOptions() {
   }, []);
 
   useEffect(() => {
+    if (!enabled) return;
     const timer = setTimeout(() => {
       void load();
     }, 0);
     return () => clearTimeout(timer);
-  }, [load]);
+  }, [enabled, load]);
 
   return { options, loading, error, reload: load };
 }

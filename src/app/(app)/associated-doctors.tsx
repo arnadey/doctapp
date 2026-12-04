@@ -4,7 +4,7 @@ import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View }
 import { domainApi } from '@/api/domain';
 import { useAuth } from '@/context/auth';
 import type { Doctor } from '@/types/domain';
-import { errorMessage, formatFee, roleName } from '@/utils/domain';
+import { errorMessage, formatFee, formatSpecialties, roleName } from '@/utils/domain';
 
 export default function AssociatedDoctorsScreen() {
   const { user } = useAuth();
@@ -38,7 +38,7 @@ export default function AssociatedDoctorsScreen() {
       ListEmptyComponent={<Text>No active doctor relationships.</Text>}
       renderItem={({ item }) => <TouchableOpacity style={styles.card} onPress={() => router.push({ pathname: '/(app)/doctor/[id]' as never, params: { id: item.id } })}>
         <Text style={styles.name}>{item.professional_name}</Text>
-        <Text>{item.specialty}</Text>
+        <Text>{formatSpecialties(item.specialties)}</Text>
         <Text>Fee: {formatFee(item.consultation_fee)}</Text>
       </TouchableOpacity>}
     />

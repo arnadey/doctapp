@@ -26,10 +26,10 @@ export default function DoctorsScreen() {
   const params = useLocalSearchParams<{ search?: string; specialty?: string; hospital?: string }>();
   const [searchDraft, setSearchDraft] = useState(params.search ?? '');
   const [search, setSearch] = useState('');
-  const [draftSpecializations, setDraftSpecializations] = useState<string[]>([]);
+  const [draftSpecialties, setDraftSpecialties] = useState<string[]>([]);
   const [draftHospitals, setDraftHospitals] = useState<string[]>([]);
   const [draftOrdering, setDraftOrdering] = useState('');
-  const [specializations, setSpecializations] = useState<string[]>([]);
+  const [specialties, setSpecialties] = useState<string[]>([]);
   const [hospitals, setHospitals] = useState<string[]>([]);
   const [ordering, setOrdering] = useState('');
   const [filterVisible, setFilterVisible] = useState(false);
@@ -56,27 +56,27 @@ export default function DoctorsScreen() {
 
   const doctorFilters = useMemo(() => ({
     search: search || undefined,
-    specialization: specializations,
+    specialties,
     hospital: hospitals,
     ordering: ordering || undefined,
-  }), [hospitals, ordering, search, specializations]);
+  }), [hospitals, ordering, search, specialties]);
 
   const list = useDoctorList(doctorFilters);
   const activeFilterCount =
     (search ? 1 : 0) +
-    specializations.length +
+    specialties.length +
     hospitals.length +
     (ordering ? 1 : 0);
 
   const openFilters = () => {
-    setDraftSpecializations(specializations);
+    setDraftSpecialties(specialties);
     setDraftHospitals(hospitals);
     setDraftOrdering(ordering);
     setFilterVisible(true);
   };
 
   const applyFilters = () => {
-    setSpecializations(draftSpecializations);
+    setSpecialties(draftSpecialties);
     setHospitals(draftHospitals);
     setOrdering(draftOrdering);
     setFilterVisible(false);
@@ -85,10 +85,10 @@ export default function DoctorsScreen() {
   const resetAll = () => {
     setSearchDraft('');
     setSearch('');
-    setDraftSpecializations([]);
+    setDraftSpecialties([]);
     setDraftHospitals([]);
     setDraftOrdering('');
-    setSpecializations([]);
+    setSpecialties([]);
     setHospitals([]);
     setOrdering('');
   };
@@ -193,15 +193,15 @@ export default function DoctorsScreen() {
       <DoctorFilterSheet
         visible={filterVisible}
         onClose={() => setFilterVisible(false)}
-        specializations={filterOptions.options.specializations}
+        specialties={filterOptions.options.specialties}
         hospitals={filterOptions.options.hospitals}
         optionsLoading={filterOptions.loading}
         optionsError={filterOptions.error}
         onRetryOptions={filterOptions.reload}
-        selectedSpecializations={draftSpecializations}
+        selectedSpecialties={draftSpecialties}
         selectedHospitals={draftHospitals}
         ordering={draftOrdering}
-        onSpecializationsChange={setDraftSpecializations}
+        onSpecialtiesChange={setDraftSpecialties}
         onHospitalsChange={setDraftHospitals}
         onOrderingChange={setDraftOrdering}
         onApply={applyFilters}

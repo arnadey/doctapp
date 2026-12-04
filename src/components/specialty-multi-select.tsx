@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Brand } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import type { DoctorSpecialization } from '@/types/domain';
+import type { DoctorSpecialtyOption } from '@/types/domain';
 
-export type SpecialtyChoice = DoctorSpecialization & { current?: boolean };
+export type SpecialtyChoice = DoctorSpecialtyOption & { current?: boolean };
 
 type Props = {
   options: SpecialtyChoice[];
@@ -125,9 +124,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  selectedMark: { color: Brand.primary, fontWeight: '700' },
+  selectedMark: { color: '#1769aa', fontWeight: '700' },
   empty: { padding: 12 },
   selectedList: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  selectedChip: { borderRadius: 18, backgroundColor: Brand.softMint, paddingHorizontal: 12, paddingVertical: 8 },
-  selectedChipText: { color: Brand.primary, fontWeight: '600' },
+  selectedChip: { borderRadius: 18, backgroundColor: '#e8f0fa', paddingHorizontal: 12, paddingVertical: 8 },
+  selectedChipText: { color: '#1769aa', fontWeight: '600' },
 });

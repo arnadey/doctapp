@@ -1,8 +1,9 @@
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Brand, Spacing } from '@/constants/theme';
+import { SpecialtyMultiSelect } from '@/components/specialty-multi-select';
+import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import type { DoctorHospitalOption, DoctorSpecialization } from '@/types/domain';
+import type { DoctorHospitalOption, DoctorSpecialtyOption } from '@/types/domain';
 
 export const SORT_OPTIONS = [
   { label: 'Default', value: '' },
@@ -18,15 +19,15 @@ export const SORT_OPTIONS = [
 type Props = {
   visible: boolean;
   onClose: () => void;
-  specializations: DoctorSpecialization[];
+  specialties: DoctorSpecialtyOption[];
   hospitals: DoctorHospitalOption[];
   optionsLoading: boolean;
   optionsError: string;
   onRetryOptions: () => void;
-  selectedSpecializations: string[];
+  selectedSpecialties: string[];
   selectedHospitals: string[];
   ordering: string;
-  onSpecializationsChange: (values: string[]) => void;
+  onSpecialtiesChange: (values: string[]) => void;
   onHospitalsChange: (values: string[]) => void;
   onOrderingChange: (value: string) => void;
   onApply: () => void;
@@ -64,26 +65,12 @@ export function DoctorFilterSheet(props: Props) {
               </View>
             ) : null}
 
-            <Text style={[styles.label, { color: theme.text }]}>Specializations</Text>
-            <View style={styles.options}>
-              {props.specializations.map((option) => {
-                const selected = props.selectedSpecializations.includes(option.name);
-                return (
-                  <Pressable
-                    key={option.id}
-                    onPress={() => props.onSpecializationsChange(toggle(props.selectedSpecializations, option.name))}
-                    accessibilityRole="checkbox"
-                    accessibilityState={{ checked: selected }}
-                    style={[
-                      styles.option,
-                      { borderColor: theme.backgroundSelected },
-                      selected && styles.selected,
-                    ]}>
-                    <Text style={{ color: selected ? '#1769aa' : theme.text }}>{option.name}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <Text style={[styles.label, { color: theme.text }]}>Specialties</Text>
+            <SpecialtyMultiSelect
+              options={props.specialties}
+              selectedIds={props.selectedSpecialties}
+              onChange={props.onSpecialtiesChange}
+            />
 
             <Text style={[styles.label, { color: theme.text }]}>Hospitals</Text>
             <View style={styles.options}>

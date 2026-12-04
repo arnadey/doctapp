@@ -31,7 +31,7 @@ export default function ProfileScreen() {
   };
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void load(); }, [user?.id]);
-  if (!user) return <View style={[styles.center, { backgroundColor: theme.background }]}>
+  if (!user) return <View style={styles.center}>
     <Text style={styles.title}>Welcome to DocTapp</Text>
     <Link href="/(auth)/login" style={styles.signInLink}>Sign in</Link>
   </View>;
@@ -76,9 +76,7 @@ const styles = StyleSheet.create({
   profileHero: { alignItems: 'center', borderWidth: 1, borderRadius: 18, padding: 20, gap: 8 },
   image: { width: 80, height: 80, borderRadius: 40, alignSelf: 'center', backgroundColor: '#BFE3DE' },
   title: { fontSize: 28, fontWeight: '700', textAlign: 'center' },
-  sectionTitle: { fontSize: 18, fontWeight: '700', marginTop: 4 },
-  detailsCard: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 10 },
-  link: { color: Brand.primary, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 14, fontWeight: '600' },
-  signInLink: { color: Brand.primary, fontSize: 16, fontWeight: '700', paddingVertical: 12 },
-  error: { color: Brand.danger },
+  link: { color: '#1769aa', paddingVertical: 10 },
+  signInLink: { color: '#1769aa', fontSize: 16, fontWeight: '700', paddingVertical: 12 },
+  error: { color: '#b00020' },
 });
