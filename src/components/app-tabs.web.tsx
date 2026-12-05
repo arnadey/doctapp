@@ -49,13 +49,13 @@ export default function AppTabs() {
       <TabSlot style={{ height: '100%' }} />
       <TabList asChild>
         <CustomTabList>
-          <TabTrigger name="home" href="/" asChild>
+          <TabTrigger name="home" href="/(app)/(tabs)" asChild>
             <TabButton accessibilityLabel="Home" symbol={HOME_SYMBOL} />
           </TabTrigger>
-          <TabTrigger name="explore" href="/explore" asChild>
+          <TabTrigger name="explore" href="/(app)/(tabs)/explore" asChild>
             <TabButton accessibilityLabel="Doctors" symbol={EXPLORE_SYMBOL} />
           </TabTrigger>
-          <TabTrigger name="profile" href="/profile" asChild>
+          <TabTrigger name="profile" href="/(app)/(tabs)/profile" asChild>
             <TabButton
               accessibilityLabel={!user ? 'Sign in' : role === 'doctor' ? 'Manage' : role === 'assistant' ? 'Doctors' : 'Profile'}
               symbol={PROFILE_SYMBOL}
